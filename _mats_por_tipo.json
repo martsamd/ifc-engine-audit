@@ -1,0 +1,43 @@
+{
+ "IfcWallStandardCase": [
+  "Concrete - Cast In Situ",
+  "Insulation / Thermal Barriers - Rigid insulation",
+  "Kalksandstein 2774059904",
+  "Kalksandstein 2816491304",
+  "Leichtbeton 102890359",
+  "Masonry - Brick",
+  "Masonry - Concrete Block",
+  "Metal - Stud Layer",
+  "Misc. Air Layers - Air Space",
+  "Plasterboard"
+ ],
+ "IfcSlab": [
+  "Ceramic Tile",
+  "Concrete",
+  "Concrete - Cast In Situ",
+  "Insulation / Thermal Barriers - Semi-rigid insulation",
+  "Masonry - Grout",
+  "ReinforcedConcrete_Slabs",
+  "Solid 397409098",
+  "Stahlbeton 2747937872",
+  "Stahlbeton 65690",
+  "Wood - Dimensional Lumber",
+  "Wood - Flooring",
+  "Wood - Sheathing - plywood"
+ ],
+ "IfcWall": [
+  "AluminumCladding_4mm",
+  "BituminousSheeting",
+  "GypsumBoard_Drywall_12.5mm",
+  "Insulation_EPS_Lambda0.040_1998",
+  "Insulation_EPS_Lambda0.040_2026",
+  "Insulation_MineralWool_InDryWall_Lambda0.040",
+  "Insulation_MineralWool_Lambda0.045_1970",
+  "Masonry - Concrete Block",
+  "Masonry_Silicate_Block_240mm",
+  "Metal - Stud Layer",
+  "Misc. Air Layers - Air Space",
+  "Name of the material used for the wall",
+  "Plasterboard"
+ ]
+}

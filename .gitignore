@@ -1,0 +1,12 @@
+# Corpus IFC: 178 MB de modelos públicos. baixar.py e baixar_extra.py baixam de novo,
+# e br_novos são os três exports públicos do Revit usados na fase 5.
+ifcs/
+ifcs_extra/
+br_novos/
+der.zip
+
+# cache da API do GitHub (usado só para montar a lista de download)
+_tree.json
+
+__pycache__/
+*.py[cod]

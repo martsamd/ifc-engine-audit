@@ -1,0 +1,690 @@
+[
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Duplex Apartment/Duplex_A_20110907.ifc",
+"size": 2380763
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Duplex Apartment/Duplex_Electrical_20121207.ifc",
+"size": 1602758
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Duplex Apartment/Duplex_MEP_20110907.ifc",
+"size": 17871432
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Duplex Apartment/Duplex_M_20111024_ROOMS_AND_SPACES.ifc",
+"size": 8781887
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Duplex Apartment/Duplex_Plumbing_20121113.ifc",
+"size": 31556138
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Esplanades/1807_EP_AR_v18.ifc",
+"size": 12109172
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Medical-Dental Clinic/Clinic_Architectural.ifc",
+"size": 13003205
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Medical-Dental Clinic/Clinic_Electrical.ifc",
+"size": 6800204
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Medical-Dental Clinic/Clinic_HVAC.ifc",
+"size": 26914597
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Medical-Dental Clinic/Clinic_Plumbing.ifc",
+"size": 55834520
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Medical-Dental Clinic/Clinic_Structural.ifc",
+"size": 19058175
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Molio/Molio_with_URIs.ifc",
+"size": 73945142
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/SDK - S1/bSDD_references_example.ifc",
+"size": 394697402
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/As Planned models/IFC Schependomlaan incl planningsdata.ifc",
+"size": 65078748
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/As Planned models/Week 26 26 june IFC Schependomlaan incl planningsdata.ifc",
+"size": 14843114
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/As Planned models/Week 27 3 july IFC Schependomlaan incl planningsdata.ifc",
+"size": 19547479
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/As Planned models/Week 28 10 july IFC Schependomlaan incl planningsdata.ifc",
+"size": 26715414
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/As Planned models/Week 29 17 july IFC Schependomlaan incl planningsdata.ifc",
+"size": 28765558
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/As Planned models/Week 30 24 july IFC Schependomlaan incl planningsdata.ifc",
+"size": 30292565
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/As Planned models/Week 37 11 sept IFC Schependomlaan incl planningsdata.ifc",
+"size": 65064843
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/BALKONHEKKEN 23-9-2015.IFC",
+"size": 2215938
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/BERNTS-Staalconstructie.ifc",
+"size": 3886639
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/FEK - Balkonhekken en borstweringsleuningen.IFC",
+"size": 4023823
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/FEK - Franse balkonhekken en doorvalbeveiliging.IFC",
+"size": 11173030
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/FEK - Traphekken.IFC",
+"size": 12040545
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/GEELEN-Breedplaat V1.ifc",
+"size": 521474
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/GEELEN-Breedplaat V2.ifc",
+"size": 299842
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/GEELEN-Breedplaat V3.ifc",
+"size": 332660
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/GEELEN-Dakvloer.ifc",
+"size": 266382
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/HB_Nutsvoorzieningen.ifc",
+"size": 34475935
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/JORDAHL-Gevelderagers.ifc",
+"size": 3574980
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/MULTICOM-balkons.ifc",
+"size": 644143
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/MULTICOM-banden.ifc",
+"size": 403044
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/MULTICOM-trappen+bordessen.ifc",
+"size": 334666
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/BERNTS-Staalconstructie.ifc",
+"size": 4311384
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/FEK-Leuningen en hekwerken.IFC",
+"size": 2878727
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/GEELEN-Breedplaat V1.ifc",
+"size": 487500
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/GEELEN-Breedplaat V2.ifc",
+"size": 298831
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/GEELEN-Breedplaat V3.ifc",
+"size": 147619
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/GEELEN-Dakvloer.ifc",
+"size": 122879
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/HB_Nutsvoorzieningen.ifc",
+"size": 34475935
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/JORDAHL-Gevelderagers.ifc",
+"size": 4982429
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/MULTICOM-Prefab.ifc",
+"size": 1159317
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/V_L_Constructief.ifc",
+"size": 941642
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/WAARDO-Kanaalplaatvloer.ifc",
+"size": 4697244
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/XELLA-1e verdieping.ifc",
+"size": 564479
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/XELLA-Begane grond.ifc",
+"size": 596450
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Algemeen.ifc",
+"size": 11162
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 01.ifc",
+"size": 75290
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 02.ifc",
+"size": 56011
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 03.ifc",
+"size": 96981
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 04.ifc",
+"size": 68162
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 05.ifc",
+"size": 63288
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 06.ifc",
+"size": 68044
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 07.ifc",
+"size": 63274
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 08.ifc",
+"size": 68085
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 09.ifc",
+"size": 62335
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/ProjectData/YTONG-Kavel 10.ifc",
+"size": 66187
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/V_L_Constructief.ifc",
+"size": 941642
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/WAARDO-Kanaalplaatvloer.ifc",
+"size": 4697244
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/WILLEMSEN-Hoogbouw dakpannen.ifc",
+"size": 5219347
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/WILLEMSEN-Hoogbouw.ifc",
+"size": 6017265
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/WILLEMSEN-Laagbouw.ifc",
+"size": 1958122
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/WILLEMSEN-laagbouw dakpannen.ifc",
+"size": 999706
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/XELLA-1e verdieping.ifc",
+"size": 564479
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/XELLA-2e verdieping.ifc",
+"size": 445748
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/XELLA-3e verdieping.ifc",
+"size": 201295
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/XELLA-Begane grond.ifc",
+"size": 596450
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Algemeen.ifc",
+"size": 11162
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 01.ifc",
+"size": 77686
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 02.ifc",
+"size": 58497
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 03.ifc",
+"size": 92184
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 04.ifc",
+"size": 70583
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 05.ifc",
+"size": 63285
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 06.ifc",
+"size": 60863
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 07.ifc",
+"size": 63277
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 08.ifc",
+"size": 60871
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 09.ifc",
+"size": 62320
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Coordination model and subcontractors models/BIMsight Projectdata1/YTONG-Kavel 10.ifc",
+"size": 61406
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Design model IFC/IFC Schependomlaan.ifc",
+"size": 49286967
+},
+{
+"path": "IFC 2.3.0.1 (IFC 2x3)/Schependomlaan/Design model IFC/IFC_Schependomlaan_geo.ifc",
+"size": 49287362
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/Example project location/example project location.ifc",
+"size": 2959580
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/air-terminal-element.ifc",
+"size": 14466
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/air-terminal-library-object.ifc",
+"size": 25742
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/basin-advanced-brep.ifc",
+"size": 9962
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/basin-faceted-brep.ifc",
+"size": 31853
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/basin-tessellation.ifc",
+"size": 12238
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/bath-csg-solid.ifc",
+"size": 3521
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-curved-i-shape-tessellated.ifc",
+"size": 356937
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-extruded-solid.ifc",
+"size": 5764
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-revolved-solid.ifc",
+"size": 6432
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-standard-case.ifc",
+"size": 36998
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-straight-i-shape-tessellated.ifc",
+"size": 151421
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-varying-cardinal-points.ifc",
+"size": 6280
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-varying-extrusion-paths.ifc",
+"size": 4646
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/beam-varying-profiles.ifc",
+"size": 4498
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/brep-model.ifc",
+"size": 6206
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/column-extruded-solid.ifc",
+"size": 3243
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/column-straight-rectangle-tessellation.ifc",
+"size": 4575
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/construction-scheduling-task.ifc",
+"size": 18719
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/csg-primitive.ifc",
+"size": 5143
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/cube-advanced-brep.ifc",
+"size": 10611
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/extruded-solid.ifc",
+"size": 5473
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/geographic-referencing.ifc",
+"size": 3394
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/grid-placement.ifc",
+"size": 30605
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/mapped-shape-with-multiple-items.ifc",
+"size": 7904
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/mapped-shape-with-transformation.ifc",
+"size": 6762
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/mapped-shape-without-transformation.ifc",
+"size": 6688
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/reinforcing-assembly.ifc",
+"size": 22117
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/reinforcing-stirrup.ifc",
+"size": 4265
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/slab-openings.ifc",
+"size": 4706
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/slab-standard-case.ifc",
+"size": 3501
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/slab-tessellated-unique-vertices.ifc",
+"size": 4971
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/structural-curve-member.ifc",
+"size": 14948
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/surface-model.ifc",
+"size": 6259
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/tessellated-item.ifc",
+"size": 5352
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/tessellation-with-blob-texture.ifc",
+"size": 31884
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/tessellation-with-image-texture.ifc",
+"size": 18657
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/tessellation-with-individual-colors.ifc",
+"size": 2697
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/tessellation-with-pixel-texture.ifc",
+"size": 805084
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/wall-elemented-case.ifc",
+"size": 25510
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/wall-standard-case.ifc",
+"size": 3535
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/ISO Spec archive/wall-with-opening-and-window.ifc",
+"size": 12586
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Cylinder/BsplineSurf.PolyCurve.ifc",
+"size": 20278
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Cylinder/Facet.ifc",
+"size": 19340
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Cylinder/OnlyBsplines.ifc",
+"size": 20485
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Cylinder/Plane.Cyllinder.Ellipse.PolyCurve.ifc",
+"size": 18913
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Cylinder/Plane.Cyllinder.PolyCurve.ifc",
+"size": 19102
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/1.SimpleRectangle.facet.ifc",
+"size": 96437
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/1.SimpleRectangle.ifc",
+"size": 35031
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/3.Torus.facet.ifc",
+"size": 113015
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/3.Torus.ifc",
+"size": 24528
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/4.Jar.facet.ifc",
+"size": 39051
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/4.Jar.ifc",
+"size": 28377
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/5.Cone.facet.ifc",
+"size": 19670
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/5.Cone.ifc",
+"size": 18827
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/6.RectWithHole.facet.ifc",
+"size": 21875
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/6.RectWithHole.ifc",
+"size": 260019
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/bspline surface.facet.ifc",
+"size": 265688
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/Faces/bspline surface.ifc",
+"size": 394061
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/BsplinePathExtrusion.facet.ifc",
+"size": 543100
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/BsplinePathExtrusion.ifc",
+"size": 20792
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/BsplineProfileInCSG.facet.ifc",
+"size": 20620
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/BsplineProfileInCSG.ifc",
+"size": 18840
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/WithArcBoundary.facet.ifc",
+"size": 114977
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/WithArcBoundary.ifc",
+"size": 28037
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/WithPlaneSurface.facet.ifc",
+"size": 17863
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/WithPlaneSurface.ifc",
+"size": 50584
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/jarSplit.facet.ifc",
+"size": 39790
+},
+{
+"path": "IFC 4.0.2.1 (IFC 4)/NURBS/Bentley Building Designer/SolidsAndSheets/jarSplit.ifc",
+"size": 27176
+},
+{
+"path": "IFC 4.3.2.0 (IFC 4.3)/Chesapeake Bay Bridge-Tunnel IFC Model/chesapeake_bay_bridge_tunnel_4x3.ifc",
+"size": 26280215
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Georeferencing-1 (RC2)/UT_GeoRef_1.ifc",
+"size": 4386
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Georeferencing_Tin_1 (RC1)/UT_Tin_in_MGA_56.ifc",
+"size": 67225
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Georeferencing_Tin_2 (RC1)/UT_Tin_ifcMapConversion_to_place_in_MGA_56.ifc",
+"size": 67489
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Georeferencing_Tin_3 (RC1)/UT_Tin_with_one_hole_in_MGA_56.ifc",
+"size": 66985
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Georeferencing_Tin_4 (RC1)/UT_Tin_with_two colours_in_MGA2020_56.ifc",
+"size": 67210
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Georeferencing_Tin_5 (RC1)/UT_Tin_ifcMapConversion_to_place_in_MGA_56_Standard_origin.ifc",
+"size": 67279
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Georeferencing_Tiny_Survey_1 (RC1)/UT_one_string_one_pont.ifc",
+"size": 4658
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/LinearPlacement_1 (RC2)/UT_LinearPlacement_1.ifc",
+"size": 5369
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/LinearPlacement_2 (RC2)/LinearPlacement_2.ifc",
+"size": 11836
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/LinearPlacement_2 (RC2)/LinearPlacement_2_4X1.ifc",
+"size": 10843
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/ProjectSetup_1 (RC1)/UT_ProjectSetup_1.ifc",
+"size": 2630
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/ProjectSetup_2 (RC1)/UT_ProjectSetup_2.ifc",
+"size": 3209
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/SpatialDecomposition_1 (RC2)/UT_SpatialDecomposition_1.ifc",
+"size": 2958
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/SpatialStructure_2 (RC2)/SpatialStructure_2.ifc",
+"size": 2496
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/SpatialStructure_3 (RC2)/SpatialStructure_3.ifc",
+"size": 3627
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Tin_1 (RC1)/UT_Tin_1.ifc",
+"size": 178715
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Tin_2 (RC1)/UT_Tin_2.ifc",
+"size": 178277
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Tin_3 (RC1)/UT_Tin_3.ifc",
+"size": 62147
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/Tin_4 (RC1)/UT_Tin_4.ifc",
+"size": 62491
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/UT_Alignment_12d_11  (RC2)/UT_Alignment_12d_11.ifc",
+"size": 3833
+},
+{
+"path": "dev archive/IFC 4.3.RC Archive/UT_SpatialStructure_4 (RC4)/UT_SpatialStructure_4.ifc",
+"size": 18735
+}
+]

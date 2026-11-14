@@ -1,0 +1,35 @@
+{
+ "materiais": {
+  "Leichtbeton 102890359": 13,
+  "Kalksandstein 2816491304": 113,
+  "Kalksandstein 2774059904": 8,
+  "Plasterboard": 74,
+  "Metal - Stud Layer": 54,
+  "Masonry - Concrete Block": 20,
+  "Misc. Air Layers - Air Space": 16,
+  "Concrete - Cast In Situ": 7,
+  "Masonry - Brick": 12,
+  "Insulation / Thermal Barriers - Rigid insulation": 12,
+  "GypsumBoard_Drywall_12.5mm": 240,
+  "Insulation_MineralWool_InDryWall_Lambda0.040": 60,
+  "Masonry_Silicate_Block_240mm": 12,
+  "Insulation_MineralWool_Lambda0.045_1970": 4,
+  "BituminousSheeting": 12,
+  "AluminumCladding_4mm": 12,
+  "Insulation_EPS_Lambda0.040_1998": 4,
+  "Insulation_EPS_Lambda0.040_2026": 4,
+  "Name of the material used for the wall": 1
+ },
+ "tipos": {
+  "solidwall": 33,
+  "plumbingwall": 3,
+  "Basic Wall:Party Wall - CMU Residential Unit Dimising Wall:128555": 4,
+  "Basic Wall:Interior - Partition (92mm Stud):128360": 18,
+  "Basic Wall:Foundation - Concrete (417mm):128676": 4,
+  "Basic Wall:Foundation - Concrete (435mm):207146": 3,
+  "Basic Wall:Interior - Plumbing (152mm Stud):128382": 2,
+  "Basic Wall:Exterior - Brick on Block:130892": 12,
+  "Basic Wall:Interior - Furring (152 mm Stud):187795": 6,
+  "Basic Wall:Interior - Furring (38 mm Stud):128404": 8
+ }
+}
