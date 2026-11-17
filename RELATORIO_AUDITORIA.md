@@ -7,6 +7,8 @@ Executado em 2026-11-12 contra `C:\Users\amdre\Dev\bim_orcamento`
 
 ## 1. Sumário
 
+### 1.1 Na data da auditoria (2026-11-12) — registro histórico
+
 | Classe | Modelos | % |
 |---|---|---|
 | **OK** — orçamento produzido | 17 | 41% |
@@ -14,7 +16,48 @@ Executado em 2026-11-12 contra `C:\Users\amdre\Dev\bim_orcamento`
 | **RECUSA** — gate bloqueou (exit 2) | 1 | 2% |
 | Falha de leitura do arquivo | **0** | 0% |
 
-Tempo total de execução: ~4 minutos com 6 processos paralelos.
+### 1.2 Estado atual — re-executado em 2026-11-17
+
+| Classe | Modelos | % |
+|---|---|---|
+| **OK** — orçamento produzido | 12 | 29% |
+| **RECUSA** — gate bloqueou (exit 2) | 29 | 71% |
+| **CRASH** — exceção não tratada | **0** | 0% |
+| Falha de leitura do arquivo | **0** | 0% |
+
+Comando: `python motor.py` (41 modelos, ~4 min). O `resultados.csv` de 2026-11-13 e o de hoje dão
+o mesmo resultado — 12/29/0 não é oscilação, é o estado estável do motor depois das correções da §8.
+
+**A queda de 17 para 12 orçados não é regressão: é o gate pegando o que antes passava calado.** O
+caso concreto é `IFC2X3__Duplex_A_20110907`, o sobrado que a §2 lista como "100% das paredes
+cobertas". Ele agora recusa:
+
+```
+[BLOQUEIA] ESTRUTURA_SEM_VOLUME
+    29 elemento(s) de concreto (21 lajes, 0 pilares, 8 vigas) sem volume declarado
+    porque: concreto, forma e aco saem do volume. Sem ele a estrutura custa R$ 0,00
+            e o total fecha como se estivesse completo.
+```
+
+Na auditoria de 12/11 esse mesmo arquivo aparecia como **OK** — com 57 paredes orçadas e a
+estrutura de concreto a R$ 0,00 dentro do total. Era o modo de falha que o README do projeto diz
+existir para impedir, e o gate novo o impede. Cobertura menor, orçamento honesto.
+
+### 1.3 Por que 71% de recusa é o número certo
+
+Dos 29 recusados, **18 são modelos de infraestrutura** (`Infra-Road`, `Infra-Rail`, `Infra-Bridge`,
+`Infra-Electrical`, `Infra-Plumbing`, `Infra-Landscaping` nos três schemas). Um motor de orçamento
+de edificação **deve** recusar pavimento, ferrovia e ponte — foi exatamente o defeito D1 da §3 que
+precisou ser fechado para que recusasse.
+
+| Categoria no corpus | OK | RECUSA | Recusa é o comportamento correto? |
+|---|---|---|---|
+| Infra: ponte, rodovia, ferrovia, elétrica, hidráulica, paisagismo | 0 | 18 | **sim** — fora do escopo do motor |
+| Building MVD (amostra de schema, inclui HVAC/Landscaping/tessellation) | 6 | 6 | **sim** — instalações e geometria sem edificação |
+| Projeto real de arquitetura | 2 | 1 | **parcial** — o Duplex cai por estrutura sem volume |
+
+Recortando o denominador para o que o motor se propõe a fazer (Building + projetos reais + demais),
+são **12 de 23 = 52%**, e o único recusado que é uma casa de verdade é o Duplex do §1.2.
 
 **Nenhum arquivo falhou ao abrir.** IFC2X3, IFC4 e IFC4X3 — inclusive a versão 4X3, que a maioria das
 ferramentas comerciais ainda não lê. Esse é o resultado mais forte da auditoria e não deve ser
@@ -22,7 +65,8 @@ enterrado embaixo dos defeitos.
 
 ## 2. O que passou, com números
 
-**Cobertura de paredes: 100% nos três projetos reais.**
+**Cobertura de paredes: 100% nos três projetos reais** (medição da auditoria de 12/11; hoje o
+`Duplex_A` recusa por estrutura de concreto sem volume declarado — ver §1.2).
 
 | Modelo | Paredes no IFC | Orçadas pelo motor | Área |
 |---|---|---|---|
