@@ -260,7 +260,7 @@ Model license: CC BY 4.0 (buildingSMART / buildingsmart-community / KIT).
 ## 8. Update — defects closed (same day)
 
 The four defects in this audit were fixed in three commits
-(`a7df6f9`, `780186f`, `c5c6cce`), each with a test. Corpus state afterwards:
+(`9ba0e48`, `7852ab6`, `991750a`), each with a test. Corpus state afterwards:
 
 | | Before the fix | After |
 |---|---|---|

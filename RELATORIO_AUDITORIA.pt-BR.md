@@ -262,7 +262,7 @@ Licença dos modelos: CC BY 4.0 (buildingSMART / buildingsmart-community / KIT).
 ## 8. Atualização — defeitos fechados (mesmo dia)
 
 Os quatro defeitos desta auditoria foram corrigidos em três commits
-(`a7df6f9`, `780186f`, `c5c6cce`), cada um com teste. Estado do corpus depois:
+(`9ba0e48`, `7852ab6`, `991750a`), cada um com teste. Estado do corpus depois:
 
 | | Antes da correção | Depois |
 |---|---|---|
