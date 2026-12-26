@@ -1,36 +1,36 @@
-# Auditoria externa do motor IFC → orçamento
+# External audit of the IFC → budget engine
 
-**41 modelos · 3 schemas · 34,6 MB · 2 fabricantes + 2 projetos reais**
-Executado em 2026-11-12 contra `C:\Users\amdre\Dev\bim_orcamento`
+**41 models · 3 schemas · 34,6 MB · 2 vendors + 2 real projects**
+Run on 2026-11-12 against the IFC → budget engine ([ifc-takeoff-sinapi](https://github.com/martsamd/ifc-takeoff-sinapi))
 
 ---
 
-## 1. Sumário
+## 1. Summary
 
-### 1.1 Na data da auditoria (2026-11-12) — registro histórico
+### 1.1 As of the audit date (2026-11-12) — historical record
 
-| Classe | Modelos | % |
+| Class | Models | % |
 |---|---|---|
-| **OK** — orçamento produzido | 17 | 41% |
-| **CRASH** — exceção não tratada | 23 | 56% |
-| **RECUSA** — gate bloqueou (exit 2) | 1 | 2% |
-| Falha de leitura do arquivo | **0** | 0% |
+| **OK** — budget produced | 17 | 41% |
+| **CRASH** — unhandled exception | 23 | 56% |
+| **RECUSA** — gate blocked (exit 2) | 1 | 2% |
+| File read failure | **0** | 0% |
 
-### 1.2 Estado atual — re-executado em 2026-11-17
+### 1.2 Current state — re-run on 2026-11-17
 
-| Classe | Modelos | % |
+| Class | Models | % |
 |---|---|---|
-| **OK** — orçamento produzido | 12 | 29% |
-| **RECUSA** — gate bloqueou (exit 2) | 29 | 71% |
-| **CRASH** — exceção não tratada | **0** | 0% |
-| Falha de leitura do arquivo | **0** | 0% |
+| **OK** — budget produced | 12 | 29% |
+| **RECUSA** — gate blocked (exit 2) | 29 | 71% |
+| **CRASH** — unhandled exception | **0** | 0% |
+| File read failure | **0** | 0% |
 
-Comando: `python motor.py` (41 modelos, ~4 min). O `resultados.csv` de 2026-11-13 e o de hoje dão
-o mesmo resultado — 12/29/0 não é oscilação, é o estado estável do motor depois das correções da §8.
+Command: `python motor.py` (41 models, ~4 min). The `resultados.csv` from 2026-11-13 and today's give
+the same result — 12/29/0 is not fluctuation, it is the engine's stable state after the §8 fixes.
 
-**A queda de 17 para 12 orçados não é regressão: é o gate pegando o que antes passava calado.** O
-caso concreto é `IFC2X3__Duplex_A_20110907`, o sobrado que a §2 lista como "100% das paredes
-cobertas". Ele agora recusa:
+**The drop from 17 to 12 budgeted is not a regression: it is the gate catching what used to pass
+silently.** The concrete case is `IFC2X3__Duplex_A_20110907`, the two-storey house that §2 lists as
+"100% of walls covered". It now refuses:
 
 ```
 [BLOQUEIA] ESTRUTURA_SEM_VOLUME
@@ -39,60 +39,59 @@ cobertas". Ele agora recusa:
             e o total fecha como se estivesse completo.
 ```
 
-Na auditoria de 12/11 esse mesmo arquivo aparecia como **OK** — com 57 paredes orçadas e a
-estrutura de concreto a R$ 0,00 dentro do total. Era o modo de falha que o README do projeto diz
-existir para impedir, e o gate novo o impede. Cobertura menor, orçamento honesto.
+In the 12/11 audit that same file appeared as **OK** — with 57 walls budgeted and the concrete
+structure at R$ 0,00 inside the total. That was the failure mode the project's README says it exists to
+prevent, and the new gate prevents it. Less coverage, an honest budget.
 
-### 1.3 Por que 71% de recusa é o número certo
+### 1.3 Why 71% refusal is the right number
 
-Dos 29 recusados, **18 são modelos de infraestrutura** (`Infra-Road`, `Infra-Rail`, `Infra-Bridge`,
-`Infra-Electrical`, `Infra-Plumbing`, `Infra-Landscaping` nos três schemas). Um motor de orçamento
-de edificação **deve** recusar pavimento, ferrovia e ponte — foi exatamente o defeito D1 da §3 que
-precisou ser fechado para que recusasse.
+Of the 29 refused, **18 are infrastructure models** (`Infra-Road`, `Infra-Rail`, `Infra-Bridge`,
+`Infra-Electrical`, `Infra-Plumbing`, `Infra-Landscaping` in the three schemas). A building budget
+engine **must** refuse pavement, railway and bridge — it was exactly defect D1 in §3 that had to be
+closed for it to refuse them.
 
-| Categoria no corpus | OK | RECUSA | Recusa é o comportamento correto? |
+| Category in the corpus | OK | RECUSA | Is refusal the correct behaviour? |
 |---|---|---|---|
-| Infra: ponte, rodovia, ferrovia, elétrica, hidráulica, paisagismo | 0 | 18 | **sim** — fora do escopo do motor |
-| Building MVD (amostra de schema, inclui HVAC/Landscaping/tessellation) | 6 | 6 | **sim** — instalações e geometria sem edificação |
-| Projeto real de arquitetura | 2 | 1 | **parcial** — o Duplex cai por estrutura sem volume |
+| Infra: bridge, road, railway, electrical, plumbing, landscaping | 0 | 18 | **yes** — outside the engine's scope |
+| Building MVD (schema sample, includes HVAC/Landscaping/tessellation) | 6 | 6 | **yes** — MEP and geometry with no building |
+| Real architecture project | 2 | 1 | **partially** — the Duplex fails on structure without volume |
 
-Recortando o denominador para o que o motor se propõe a fazer (Building + projetos reais + demais),
-são **12 de 23 = 52%**, e o único recusado que é uma casa de verdade é o Duplex do §1.2.
+Narrowing the denominator to what the engine sets out to do (Building + real projects + the rest),
+it is **12 of 23 = 52%**, and the only refusal that is a real house is the Duplex from §1.2.
 
-**Nenhum arquivo falhou ao abrir.** IFC2X3, IFC4 e IFC4X3 — inclusive a versão 4X3, que a maioria das
-ferramentas comerciais ainda não lê. Esse é o resultado mais forte da auditoria e não deve ser
-enterrado embaixo dos defeitos.
+**No file failed to open.** IFC2X3, IFC4 and IFC4X3 — including 4X3, which most commercial tools still
+do not read. That is the audit's strongest result and should not be buried under the defects.
 
-## 2. O que passou, com números
+## 2. What passed, with numbers
 
-**Cobertura de paredes: 100% nos três projetos reais** (medição da auditoria de 12/11; hoje o
-`Duplex_A` recusa por estrutura de concreto sem volume declarado — ver §1.2).
+**Wall coverage: 100% in the three real projects** (measurement from the 12/11 audit; today
+`Duplex_A` refuses for concrete structure with no declared volume — see §1.2).
 
-| Modelo | Paredes no IFC | Orçadas pelo motor | Área |
+| Model | Walls in the IFC | Budgeted by the engine | Area |
 |---|---|---|---|
-| `Duplex_A_20110907` (IFC2X3, sobrado) | 57 | **57** | 694,79 m² |
+| `Duplex_A_20110907` (IFC2X3, two-storey house) | 57 | **57** | 694,79 m² |
 | `AC20-FZK-Haus` (IFC4, ArchiCAD) | 13 | **13** | 190,47 m² |
 | `AC20-Institute-Var-2` (IFC4, ArchiCAD) | 121 | **121** | 2.378,62 m² |
 
-**Independência de schema: idêntica ao centavo.** O mesmo edifício exportado nos três schemas:
+**Schema independence: identical to the cent.** The same building exported in the three schemas:
 
-| Cena | IFC2X3 | IFC4 | IFC4X3 |
+| Scene | IFC2X3 | IFC4 | IFC4X3 |
 |---|---|---|---|
 | Building-Architecture | R$ 52.608,15 | R$ 52.608,16 | R$ 52.608,16 |
 | Building-Structural | R$ 11.862,74 | R$ 11.862,74 | R$ 11.862,74 |
 | Infra-Bridge | R$ 314.604,84 | R$ 314.604,84 | R$ 314.604,84 |
 
-Um centavo de diferença em 52 mil é arredondamento de ponto flutuante. **O motor não depende do
-schema do arquivo** — e isso é uma afirmação que quase nenhum concorrente consegue fazer.
+One cent of difference in 52 thousand is floating-point rounding. **The engine does not depend on the
+file's schema** — and that is a claim almost no competitor can make.
 
-**Modelos de instalação são barrados corretamente.** HVAC, Electrical e Plumbing receberam
-`[BLOQUEIA] SO_INSTALACOES` com exit 2.
+**MEP models are blocked correctly.** HVAC, Electrical and Plumbing received
+`[BLOQUEIA] SO_INSTALACOES` with exit 2.
 
-## 3. Defeitos encontrados, em ordem de gravidade
+## 3. Defects found, in order of severity
 
-### D1 — CRÍTICO: modelo rodoviário orçado como edificação, com gate verde
+### D1 — CRITICAL: a road model budgeted as a building, with a green gate
 
-`IFC4__Infra-Road.ifc` — cena de rodovia do buildingSMART.
+`IFC4__Infra-Road.ifc` — buildingSMART's road scene.
 
 ```
 conferencia.py → 0 BLOQUEIA · 0 ALERTA · "pode orcar"
@@ -102,21 +101,21 @@ analitico.py   → R$ 319.108,49 direto · R$ 398.885,61 com BDI 25%
    Aco CA-50 - estrutura                       14.241,89 kg   R$ 121.625,72
 ```
 
-O arquivo tem **32 `IfcSlab` com `ObjectType` = `pavement`, `subgrade`, `subgradebed`, `core`** —
-camadas de pavimento rodoviário. O motor lê todo `IfcSlab` como laje de edifício e aplica composição
-de concreto, forma de madeira e aço CA-50. `PredefinedType` é `None` nos 32, então não há como
-distinguir pelo atributo normalizado: o único sinal é `ObjectType`, texto livre.
+The file has **32 `IfcSlab` with `ObjectType` = `pavement`, `subgrade`, `subgradebed`, `core`** —
+road pavement layers. The engine reads every `IfcSlab` as a building slab and applies a concrete, wood
+formwork and CA-50 steel build-up. `PredefinedType` is `None` in all 32, so there is no way to tell by
+the normalized attribute: the only signal is `ObjectType`, free text.
 
-**É a falha exata que o README do projeto diz existir para impedir**: um número plausível, grande,
-com o gate aprovando. Um orçamento de R$ 398 mil de "obra" para um modelo de pavimento.
+**It is the exact failure the project's README says it exists to prevent**: a plausible, large number,
+with the gate approving. A R$ 398 thousand "job" budget for a pavement model.
 
-Correção mínima: o gate precisa de uma verificação que recuse `IfcSlab` cujo `ObjectType` contenha
-`pavement|subgrade|core|course|road`, e o orçamento precisa emitir pendência em vez de aplicar
-composição de edifício.
+Minimum fix: the gate needs a check that refuses any `IfcSlab` whose `ObjectType` contains
+`pavement|subgrade|core|course|road`, and the budget must emit a pending item instead of applying a
+building build-up.
 
-### D2 — GRAVE: o gate não é aplicado na linha de comando
+### D2 — SEVERE: the gate is not applied on the command line
 
-`IFC2X3__Duplex_A_20110907.ifc` — projeto real, sobrado:
+`IFC2X3__Duplex_A_20110907.ifc` — real project, two-storey house:
 
 ```
 conferencia.py → exit 2 · "[BLOQUEIA] ESTRUTURA_SEM_VOLUME"
@@ -125,17 +124,17 @@ conferencia.py → exit 2 · "[BLOQUEIA] ESTRUTURA_SEM_VOLUME"
 analitico.py   → R$ 255.251,67
 ```
 
-O mesmo arquivo que o motor declara inseguro é orçado pelo script seguinte. O README afirma
-"*the gate runs before the price*", mas isso só vale dentro de `servico/app.py`. Na linha de
-comando — que é o que o **Quickstart do README ensina a rodar** — não existe acoplamento.
+The same file the engine declares unsafe is budgeted by the next script. The README states
+"*the gate runs before the price*", but that only holds inside `servico/app.py`. On the command
+line — which is what **the README's Quickstart teaches you to run** — there is no coupling.
 
-Consequência: o usuário segue a documentação, recebe um bloqueio que não impede nada, e sai com um
-número. Correção: `analitico.py` deve chamar `conferir()` antes de orçar e sair com o veredito do
-gate, ou exigir `--forcar` explícito.
+Consequence: the user follows the documentation, receives a block that stops nothing, and leaves with
+a number. Fix: `analitico.py` must call `conferir()` before budgeting and exit with the gate's verdict,
+or require an explicit `--forcar`.
 
-### D3 — MÉDIO: 56% dos modelos terminam em traceback em vez de diagnóstico
+### D3 — MEDIUM: 56% of the models end in a traceback instead of a diagnosis
 
-23 de 41 modelos. Sempre o mesmo caminho:
+23 of 41 models. Always the same path:
 
 ```
 File "analitico.py", line 136, in orcar
@@ -144,224 +143,223 @@ ValueError: o modelo não tem quantitativo aproveitável — verifique unidade,
             área de parede e tipos de elemento
 ```
 
-A mensagem éboa e a detecção está certa. O **mecanismo** está errado: uma condição prevista
-(modelo sem parede orçável) sai como exceção não tratada, com traceback, em vez de mensagem limpa e
-exit 2 — a mesma convenção que o gate já usa.
+The message is good and the detection is right. The **mechanism** is wrong: a foreseen condition
+(a model with no budgetable wall) comes out as an unhandled exception, with a traceback, instead of a
+clean message and exit 2 — the same convention the gate already uses.
 
-Isso importa porque **esse não é o caminho excepcional, é o caminho comum**: a maioria dos IFCs do
-mundo real são modelos de instalação, infraestrutura ou arquitetura sem alvenaria. Um usuário novo
-vê traceback na segunda vez que usa a ferramenta.
+This matters because **that is not the exceptional path, it is the common one**: most real-world IFCs
+are MEP, infrastructure or architecture without masonry models. A new user sees a traceback the second
+time they use the tool.
 
-### D4 — GRAVE: drywall e steel frame são orçados como alvenaria de bloco cerâmico
+### D4 — SEVERE: drywall and steel frame are budgeted as ceramic block masonry
 
-O motor tem **um único sistema de parede**. As composições em `analitico.py` são cinco:
-`103346` alvenaria de vedação bloco cerâmico, `87878` chapisco, `103675` concreto,
-`92419` forma de madeira, `92765` aço CA-50. Os blocos são quatro: 9×19×29, 14×19×29,
-14×19×39, 19×19×39. Não existe composição de drywall, steel frame, wood frame ou parede de
-concreto moldado.
+The engine has **a single wall system**. The build-ups in `analitico.py` are five: `103346` ceramic
+block partition masonry, `87878` render coat (chapisco), `103675` concrete, `92419` wood formwork,
+`92765` CA-50 steel. The blocks are four: 9×19×29, 14×19×29, 14×19×39, 19×19×39. There is no build-up
+for drywall, steel frame, wood frame or cast-in-place concrete wall.
 
-A escolha do bloco é por espessura mais próxima
-(`min(BLOCO_POR_ESPESSURA, key=lambda e: abs(e - espessura))`). **Não há detecção de sistema
-construtivo em lugar nenhum.**
+The block is chosen by nearest thickness
+(`min(BLOCO_POR_ESPESSURA, key=lambda e: abs(e - espessura))`). **There is no construction-system
+detection anywhere.**
 
-O corpus expôs isso. Os três modelos `Klassiqua Office` têm 240 camadas de
-`GypsumBoard_Drywall_12.5mm`, 54 de `Metal - Stud Layer` e 60 de lã mineral. Saída real:
+The corpus exposed this. The three `Klassiqua Office` models have 240 layers of
+`GypsumBoard_Drywall_12.5mm`, 54 of `Metal - Stud Layer` and 60 of mineral wool. Real output:
 
 ```
 103346   97.05 x 402.00 =  39.014,10   DryWall_DoublePlanked_125mm - alvenaria bloco 14x19x29
 103346   97.05 x  30.28 =   2.938,67   Attica_Insulation_Aluminium_269mm - alvenaria bloco 19x19x39
 ```
 
-Duas coisas erradas na mesma linha de orçamento:
+Two things wrong in the same budget line:
 
-1. **A parede de drywall de 12,5 cm recebeu composição de bloco cerâmico 14×19×29.** São sistemas
-   com custo, prazo e cadeia produtiva diferentes; o número sai errado em qualquer direção.
-2. **`Attica_Insulation_Aluminium_269mm` — elemento de cobertura/isolamento — também virou
-   alvenaria de bloco.** Não é parede.
+1. **The 12,5 cm drywall wall received a 14×19×29 ceramic block build-up.** They are systems with
+   different cost, schedule and supply chain; the number comes out wrong in either direction.
+2. **`Attica_Insulation_Aluminium_269mm` — a roofing/insulation element — also became block
+   masonry.** It is not a wall.
 
-O gate emitiu `[ALERTA] PAREDE_SEM_TIPO` ("64 de 88 paredes sem IfcMaterialLayerSet"), que trata
-de *ausência de dado*, não de *sistema construtivo*. Com material declarado — e é o caso do
-drywall — não há alerta nenhum. Veredito: "pode orçar".
+The gate emitted `[ALERTA] PAREDE_SEM_TIPO` ("64 de 88 walls without IfcMaterialLayerSet"), which is
+about *missing data*, not *construction system*. With the material declared — and that is the drywall
+case — there is no alert at all. Verdict: "pode orçar".
 
-**Correção:** tabela de sistema construtivo por material (`drywall|gypsum|plasterboard` →
-composição de drywall, `metal stud|light steel` → steel frame, `concrete` → parede de concreto) e,
-para material não reconhecido, **recusar com pendência em vez de assumir bloco cerâmico**. É a
-mesma filosofia que o projeto já aplica ao resto: não inventar número.
+**Fix:** a construction-system table by material (`drywall|gypsum|plasterboard` → drywall build-up,
+`metal stud|light steel` → steel frame, `concrete` → concrete wall) and, for unrecognised material,
+**refuse with a pending item instead of assuming ceramic block**. It is the same philosophy the project
+already applies to the rest: do not invent a number.
 
-**Alcance no corpus:** 3 modelos, 264 paredes, R$ 2,8 milhões orçados com sistema trocado.
+**Scope in the corpus:** 3 models, 264 walls, R$ 2,8 million budgeted with the wrong system.
 
-## 4. Comparação por ferramenta autoral
+## 4. Comparison by authoring tool
 
-| Origem | Modelo | Paredes | `IfcElementQuantity` | Resultado |
+| Origin | Model | Walls | `IfcElementQuantity` | Result |
 |---|---|---|---|---|
 | **ArchiCAD 20** (KIT) | FZK-Haus | 13/13 (100%) | **176** | OK, R$ 188.930,98 |
 | **ArchiCAD 20** (KIT) | Institute-Var-2 | 121/121 (100%) | **2.221** | OK, R$ 2.490.119,73 |
 | **Revit** (buildingSMART) | Simple-Scene ×10 | 100% | 7–15 | OK |
-| **Export sem classificação** | Infra-Rail, Infra-Landscaping | 0 (73 e 91 proxies) | 0 | cai no D3 |
-| **SketchUp** | — | — | — | **não testado: não existe amostra pública** |
+| **Export without classification** | Infra-Rail, Infra-Landscaping | 0 (73 and 91 proxies) | 0 | falls into D3 |
+| **SketchUp** | — | — | — | **not tested: no public sample exists** |
 
-**A diferença que importa não é a classificação — é o quantitativo declarado.** O ArchiCAD exporta
-quantidades em abundância (176 e 2.221 `IfcElementQuantity`); os samples de Revit quase não
-declaram. O motor lê 100% em ambos porque mede da geometria quando o `Qto` não existe — que é a
-decisão de projeto certa, e o teste confirma que ela funciona.
+**The difference that matters is not the classification — it is the declared quantity.** ArchiCAD
+exports quantities in abundance (176 and 2.221 `IfcElementQuantity`); the Revit samples barely declare
+any. The engine reads 100% in both because it measures from the geometry when the `Qto` does not
+exist — which is the right design decision, and the test confirms that it works.
 
-Não foi possível testar SketchUp: não há IFC público confiável dessa origem. O caso "geometria sem
-classificação" foi coberto pelos modelos de proxy, e o resultado é o D3.
+SketchUp could not be tested: there is no trustworthy public IFC from that origin. The "geometry
+without classification" case was covered by the proxy models, and the result is D3.
 
-## 5. Um erro meu, registrado
+## 5. One mistake of mine, on the record
 
-A primeira leitura do inventário indicava que o motor lia **50% das paredes** nos três projetos
-reais (13/26, 121/242, 57/113). Era erro de medição: eu somei `by_type("IfcWall")` com
-`by_type("IfcWallStandardCase")`, e o primeiro **já inclui** o segundo — cada parede contada duas
-vezes. É exatamente o erro que o próprio código documenta num comentário (`"Somar os dois duplicava
+The first reading of the inventory indicated the engine read **50% of the walls** in the three real
+projects (13/26, 121/242, 57/113). It was a measurement error: I added `by_type("IfcWall")` to
+`by_type("IfcWallStandardCase")`, and the first **already includes** the second — every wall counted
+twice. It is exactly the error the code itself documents in a comment (`"Somar os dois duplicava
 cada parede do modelo — 34 paredes onde existiam 17"`).
 
-Fica no relatório porque é a demonstração prática de por que auditoria precisa de triagem: um
-relatório que tivesse parado na primeira tabela teria acusado o motor de um defeito que é do
+It stays in the report because it is the practical demonstration of why an audit needs triage: a report
+that had stopped at the first table would have accused the engine of a defect that belongs to the
 auditor.
 
-## 6. Limites desta auditoria
+## 6. Limits of this audit
 
-- **12 dos 41 têm parede.** Os outros 29 testam o caminho de recusa ou de erro, não o de orçamento.
-  A comparação de quantidade só é válida nos 12.
-- **Amostra de projetos reais: 2** (Duplex e Institute-Var-2). São poucos para afirmar
-  generalização; são suficientes para afirmar que não há erro grosseiro de medição.
-- **Sem validação contra orçamento humano.** Nenhum destes modelos tem orçamento publicado. O que
-  se mediu foi consistência (entre schemas, entre disciplinas), não correção absoluta.
-- **Sem IFC4 real sem quantidades, sem IFC4X3 de edificação além dos 3 Klassiqua.**
-- **Não testado:** SketchUp, modelos acima de 10,5 MB, arquivos corrompidos de propósito, e o
-  serviço web (`servico/app.py`).
+- **12 of the 41 have walls.** The other 29 test the refusal or error path, not the budgeting path.
+  Quantity comparison is valid only on the 12.
+- **Real-project sample: 2** (Duplex and Institute-Var-2). Too few to claim generalization; enough to
+  claim there is no gross measurement error.
+- **No validation against a human budget.** None of these models has a published budget. What was
+  measured was consistency (across schemas, across disciplines), not absolute correctness.
+- **No real IFC4 without quantities, no building IFC4X3 beyond the 3 Klassiqua.**
+- **Not tested:** SketchUp, models above 10,5 MB, deliberately corrupted files, and the web service
+  (`servico/app.py`).
 
-## 7. Recomendação
+## 7. Recommendation
 
-Três correções, em ordem de retorno:
+Three fixes, in order of return:
 
-1. **D1** — bloquear `IfcSlab` de pavimento no gate. Sem isso, o motor emite número grande e errado
-   com aprovação, que é o pior modo de falha possível para um produto cujo argumento de venda é
-   justamente não fazer isso.
-2. **D2** — acoplar o gate ao `analitico.py`. Uma linha de chamada e um `--forcar`.
-3. **D3** — trocar o `raise` por mensagem + exit 2. Cosmético em código, enorme em primeira
-   impressão: é o que 56% dos usuários veem.
+1. **D1** — block pavement `IfcSlab` in the gate. Without that, the engine emits a large, wrong number
+   with approval, which is the worst possible failure mode for a product whose selling point is
+   precisely not doing that.
+2. **D2** — couple the gate to `analitico.py`. One call line and one `--forcar`.
+3. **D3** — replace the `raise` with a message + exit 2. Cosmetic in code, huge in first
+   impression: it is what 56% of users see.
 
-Depois disso, o README pode afirmar com números o que hoje afirma por convicção: 41 modelos, 3
-schemas, 0 falhas de leitura, 100% de cobertura de parede em projeto real, e custo idêntico ao
-centavo entre IFC2X3, IFC4 e IFC4X3.
-
----
-
-### Anexos gerados
-
-- `inventario.csv` — 41 modelos: schema, tamanho, entidades-chave, tempo de abertura
-- `resultados.csv` — classe, código de saída, bloqueios, alertas, paredes, custo, tempo, erro
-- `motor.py`, `inventario.py`, `baixar.py` — reproduzível em `C:\Users\amdre\Dev\_auditoria_ifc`
-
-Licença dos modelos: CC BY 4.0 (buildingSMART / buildingsmart-community / KIT).
+After that, the README can state with numbers what today it states out of conviction: 41 models, 3
+schemas, 0 read failures, 100% wall coverage in a real project, and cost identical to the cent across
+IFC2X3, IFC4 and IFC4X3.
 
 ---
 
-## 8. Atualização — defeitos fechados (mesmo dia)
+### Generated attachments
 
-Os quatro defeitos desta auditoria foram corrigidos em três commits
-(`a7df6f9`, `780186f`, `c5c6cce`), cada um com teste. Estado do corpus depois:
+- `inventario.csv` — 41 models: schema, size, key entities, open time
+- `resultados.csv` — class, exit code, blocks, alerts, walls, cost, time, error
+- `motor.py`, `inventario.py`, `baixar.py` — reproducible in `C:\Users\amdre\Dev\_auditoria_ifc`
 
-| | Antes da correção | Depois |
+Model license: CC BY 4.0 (buildingSMART / buildingsmart-community / KIT).
+
+---
+
+## 8. Update — defects closed (same day)
+
+The four defects in this audit were fixed in three commits
+(`a7df6f9`, `780186f`, `c5c6cce`), each with a test. Corpus state afterwards:
+
+| | Before the fix | After |
 |---|---|---|
-| CRASH (traceback) | 23 a 24 | **0** |
-| Orçados (OK) | 16–17 | 11 |
-| Recusados (gate) | 1 | **30** |
-| Falhas de leitura | 0 | 0 |
+| CRASH (traceback) | 23 to 24 | **0** |
+| Budgeted (OK) | 16–17 | 11 |
+| Refused (gate) | 1 | **30** |
+| Read failures | 0 | 0 |
 
-**D1 fechado** — `LAJE_DE_PAVIMENTO` bloqueia; a rodovia que saía por
-R$ 319.108,49 agora não é orçada.
+**D1 closed** — `LAJE_DE_PAVIMENTO` blocks; the road that came out at
+R$ 319.108,49 is now not budgeted.
 
-**D2 fechado** — `analitico.py` roda `conferir()` antes de orçar; o Duplex que
-saía por R$ 255.251,67 com bloqueio ativo agora exige `--forcar`, e então sai
-por R$ 148.004,72.
+**D2 closed** — `analitico.py` runs `conferir()` before budgeting; the Duplex that
+came out at R$ 255.251,67 with an active block now requires `--forcar`, and then comes out
+at R$ 148.004,72.
 
-**D3 fechado** — `SemQuantitativo` (subclasse de `ValueError`) e mensagem com
-exit 2. Zero tracebacks nos 41 modelos.
+**D3 closed** — `SemQuantitativo` (subclass of `ValueError`) and a message with
+exit 2. Zero tracebacks in the 41 models.
 
-**D4 fechado** — `sistemas.py` decide composição por sistema construtivo, com
-11 códigos SINAPI verificados (cerâmico 4 espessuras, bloco de concreto 3,
-estrutural 2, celular 2, drywall 3). Drywall deixou de ser bloco cerâmico:
-Klassiqua caiu de R$ 933.537,79 para R$ 520.020,15.
+**D4 closed** — `sistemas.py` decides the build-up by construction system, with
+11 verified SINAPI codes (ceramic 4 thicknesses, concrete block 3,
+structural 2, cellular 2, drywall 3). Drywall is no longer ceramic block:
+Klassiqua dropped from R$ 933.537,79 to R$ 520.020,15.
 
-**Descoberto e fechado no processo** — função da parede. Muro de arrimo
-(`PredefinedType RETAININGWALL`) era orçado como alvenaria de bloco; agora
-recusa declarando que exige concreto armado, fôrma, drenagem e
-impermeabilização.
+**Found and closed in the process** — wall function. A retaining wall
+(`PredefinedType RETAININGWALL`) was budgeted as block masonry; it now
+refuses, declaring that it requires reinforced concrete, formwork, drainage and
+waterproofing.
 
-**Aberto** — steel frame e wood frame seguem sem composição SINAPI (preço por
-cotação; em edital viram "COTAÇÃO", não número). A fase 5, comparação de
-quantidade contra o `Qto` declarado, segue não executada.
+**Open** — steel frame and wood frame still have no SINAPI build-up (priced by
+quotation; in a tender they become "COTAÇÃO", not a number). Phase 5, quantity comparison
+against the declared `Qto`, has still not been run.
 
-**Fechado depois** — parede de concreto. O código de fôrma foi localizado no
-grupo SINAPI "Paredes de Concreto — Fôrmas": **102576** (unifamiliares,
-R$ 6,18/m²) e **102573** (múltiplos pavimentos, R$ 7,33/m²), descrição oficial
-conferida. Com 99432/99435 (concretagem, m³) e aço pela NBR 16055 §17.3.1, a
-parede virou composição composta: VIVIENDA de R$ 5.204,60 (recusa) para
+**Closed later** — concrete wall. The formwork code was located in the
+SINAPI group "Paredes de Concreto — Fôrmas" (Concrete Walls — Formwork): **102576** (single-family,
+R$ 6,18/m²) and **102573** (multi-storey, R$ 7,33/m²), official description
+checked. With 99432/99435 (concreting, m³) and steel per NBR 16055 §17.3.1, the
+wall became a composite build-up: VIVIENDA from R$ 5.204,60 (refusal) to
 R$ 77.779,79.
 
-**Consequência registrada:** o motor agora recusa 30 de 41 modelos. Isso é
-correto — a maioria dos IFCs do mundo real não é edificação — mas muda o
-discurso do produto: ele deixou de ser "orça qualquer IFC" e passou a ser "diz
-o que não dá para orçar e por quê".
+**Recorded consequence:** the engine now refuses 30 of 41 models. That is
+correct — most real-world IFCs are not buildings — but it changes the product's
+pitch: it is no longer "budgets any IFC" and has become "tells you
+what cannot be budgeted and why".
 
 ---
 
-## 9. Fase 5 — quantidade do motor contra quantidade declarada
+## 9. Phase 5 — engine quantity against declared quantity
 
-A fase que faltava, executada em `fase5.py`. Compara **elemento por elemento**,
-não total contra total: mesma parede, mesma laje, mesma medida. Total igual pode
-ser duas compensações; elemento igual é a mesma medida.
+The phase that was missing, run in `fase5.py`. It compares **element by element**,
+not total against total: same wall, same slab, same measurement. An equal total can
+be two compensating errors; an equal element is the same measurement.
 
-Modelos com `IfcElementQuantity` declarada (Revit IFC4, três arquivos públicos):
+Models with a declared `IfcElementQuantity` (Revit IFC4, three public files):
 
-| modelo | paredes | mediana | ≤5% | volumes | mediana | ≤5% |
+| model | walls | median | ≤5% | volumes | median | ≤5% |
 |---|---|---|---|---|---|---|
 | Ifc4_Revit_STR | 9 | **0,00%** | **9/9** | 410 | **0,22%** | **410/410** |
 | Ifc4_Revit_ARC | 47 | 0,06% | 31/47 | 37 | **0,00%** | **37/37** |
 | Ifc4_SampleHouse | 2 | 18,10% | 1/2 | 2 | 0,00% | 2/2 |
 | **total** | **58** | — | **41/58 (71%)** | **449** | — | **449/449** |
 
-**Volume: o motor acerta em 449 de 449.** Mediana 0,22% e nenhum par acima de
-5%. É a prova mais forte que este projeto tem sobre correção de número, e ela
-só existe porque a unidade passou a ser lida e conferida.
+**Volume: the engine gets 449 of 449 right.** Median 0,22% and no pair above
+5%. It is the strongest proof this project has about numerical correctness, and it
+exists only because the unit came to be read and checked.
 
-**Parede: 41 de 58.** As 17 divergências não são erro de medição — são efeito de
-vão. O `Revit_ARC` declara apenas `NetSideArea` (área já descontando aberturas),
-e duas paredes recebem mais área de vão do que a própria área de parede. Em uma
-delas o motor mede 6,404 m para uma `Length` declarada de 6.404 mm: exato.
+**Walls: 41 of 58.** The 17 divergences are not measurement error — they are the
+opening effect. `Revit_ARC` declares only `NetSideArea` (area already discounting openings),
+and two walls receive more opening area than their own wall area. In one
+of them the engine measures 6,404 m against a declared `Length` of 6.404 mm: exact.
 
-**Erro do auditor, registrado:** a primeira versão desta fase comparou área
-bruta medida contra área líquida declarada e "reprovou" 21 de 47 paredes,
-inclusive as exatas. Parede com vão grande parece erro de 7× porque a diferença
-É o vão. Suspeitar do auditor antes do auditado.
+**Auditor error, on the record:** the first version of this phase compared gross
+area measured against declared net area and "failed" 21 of 47 walls,
+including the exact ones. A wall with a large opening looks like a 7× error because the difference
+IS the opening. Suspect the auditor before the audited.
 
-**Defeito aberto que a fase 5 expôs — CORRIGIDO.** Parede cujo vão medido excede
-a própria área. No `Revit_ARC` são 2 grupos (48,8 m² e 21,5 m² de excesso).
+**Open defect that phase 5 exposed — FIXED.** A wall whose measured opening exceeds
+its own area. In `Revit_ARC` there are 2 groups (48,8 m² and 21,5 m² of excess).
 
-Causa raiz diagnosticada: o mesmo `IfcOpeningElement` atravessa vários elementos
-e o export vincula o vazio inteiro a cada um deles. Uma parede de 4,541 × 2,70 m
-recebia vão de 12,446 × 3,90 m que **só encosta na esquina dela** — as aberturas
-que de fato cabem somam 6,27 m², e o autor declara 6,35 m² deduzidos.
+Root cause diagnosed: the same `IfcOpeningElement` passes through several elements
+and the export links the whole void to each of them. A 4,541 × 2,70 m wall
+received an opening of 12,446 × 3,90 m that **only touches its corner** — the openings
+that actually fit add up to 6,27 m², and the author declares 6,35 m² deducted.
 
-Correção: deduzir a **interseção** do vão com o retângulo da parede
-(`geometria.sobreposicao_vao`), projetando o vão no eixo da parede e na vertical.
-Distinção que importa: `None` = não deu para calcular (usa o medido); `0,0` =
-calculou e não há sobreposição — e zero é resposta, não falha. Tratar zero como
-"não sei" era o que deduzia 48,54 m² numa parede de 12,26 m² e a apagava do
-orçamento.
+Fix: deduct the **intersection** of the opening with the wall rectangle
+(`geometria.sobreposicao_vao`), projecting the opening onto the wall axis and vertically.
+A distinction that matters: `None` = could not be calculated (use the measured value); `0,0` =
+calculated and there is no overlap — and zero is an answer, not a failure. Treating zero as
+"don't know" was what deducted 48,54 m² from a 12,26 m² wall and erased it from the
+budget.
 
-O recorte é declarado: `N vão(s) maiores que a parede: X m² RECORTADOS`.
+The clipping is declared: `N vão(s) maiores que a parede: X m² RECORTADOS`.
 
-Depois da correção: parede dentro de 5% no `Revit_ARC` **32/47** (era 30/47 com a
-recusa pura, 31/47 com nada deduzido). VIVIENDA: R$ 77.779,79 → R$ 79.869,35,
-delta que fecha na aritmética (11,4 m² × 0,20 m = 2,28 m³).
+After the fix: walls within 5% in `Revit_ARC` **32/47** (it was 30/47 with pure
+refusal, 31/47 with nothing deducted). VIVIENDA: R$ 77.779,79 → R$ 79.869,35,
+a delta that closes arithmetically (11,4 m² × 0,20 m = 2,28 m³).
 
-**Limite declarado, verificado:** as 15 paredes restantes fora de 5% não são erro
-de medição. Uma delas (`CL_W1:493612`) **não tem nenhuma abertura vinculada** e
-ainda assim o autor declara 24,78 m² contra 34,97 m² brutos. O Revit desconta
-juntas de parede e cortes de elementos vizinhos, e o IFC **não expressa isso**
-como `IfcRelVoidsElement`. O motor não tem como reproduzir; a alternativa seria
-adivinhar um desconto. Fica como limite escrito, não como defeito escondido.
+**Declared limit, verified:** the 15 remaining walls outside 5% are not
+measurement error. One of them (`CL_W1:493612`) **has no linked opening** and
+still the author declares 24,78 m² against 34,97 m² gross. Revit deducts wall joints
+and cuts from neighbouring elements, and the IFC **does not express that**
+as `IfcRelVoidsElement`. The engine has no way to reproduce it; the alternative would be
+to guess a deduction. It stays as a written limit, not as a hidden defect.
